@@ -8,7 +8,6 @@ import { Link } from '@/core/i18n/navigation';
 import { envConfigs } from '@/config';
 import { cn } from '@/lib/utils';
 import { m } from '@/paraglide/messages.js';
-import { LocaleSelector } from '@/components/locale-selector';
 import { SiteUserMenu } from '@/components/site-user-menu';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { buttonVariants } from '@/components/ui/button';
@@ -23,7 +22,14 @@ export interface NavLink {
 /** Off-site URLs render as plain <a>; internal paths use the locale-aware Link. */
 const isExternalHref = (href: string) => /^https?:\/\//.test(href);
 
-export function SiteHeader({ navLinks }: { navLinks?: NavLink[] }) {
+export function SiteHeader({
+  navLinks,
+  hideAuth = false,
+}: {
+  navLinks?: NavLink[];
+  /** Hide the sign-in/get-started CTA for lean public tool sites. Signed-in users still see their account menu. */
+  hideAuth?: boolean;
+}) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { data: session } = useSession();
   const user = session?.user;
@@ -66,7 +72,6 @@ export function SiteHeader({ navLinks }: { navLinks?: NavLink[] }) {
 
         {/* Desktop actions */}
         <div className="hidden items-center gap-3 md:flex">
-          <LocaleSelector />
           <ThemeToggle />
           {user ? (
             <SiteUserMenu
@@ -75,10 +80,15 @@ export function SiteHeader({ navLinks }: { navLinks?: NavLink[] }) {
               image={user.image}
             />
           ) : (
-            <Link href="/settings" className={cn(buttonVariants(), 'gap-1.5')}>
-              {m['common.nav.get_started']()}
-              <ArrowRight className="size-4" />
-            </Link>
+            !hideAuth && (
+              <Link
+                href="/settings"
+                className={cn(buttonVariants(), 'gap-1.5')}
+              >
+                {m['common.nav.get_started']()}
+                <ArrowRight className="size-4" />
+              </Link>
+            )
           )}
         </div>
 
@@ -123,7 +133,6 @@ export function SiteHeader({ navLinks }: { navLinks?: NavLink[] }) {
             )}
           </nav>
           <div className="border-border mt-3 flex items-center gap-2 border-t pt-3">
-            <LocaleSelector />
             <ThemeToggle />
             <div className="flex-1" />
             {user ? (
@@ -133,13 +142,15 @@ export function SiteHeader({ navLinks }: { navLinks?: NavLink[] }) {
                 image={user.image}
               />
             ) : (
-              <Link
-                href="/settings"
-                className={cn(buttonVariants(), 'gap-1.5')}
-                onClick={() => setMobileOpen(false)}
-              >
-                {m['common.nav.get_started']()}
-              </Link>
+              !hideAuth && (
+                <Link
+                  href="/settings"
+                  className={cn(buttonVariants(), 'gap-1.5')}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {m['common.nav.get_started']()}
+                </Link>
+              )
             )}
           </div>
         </div>

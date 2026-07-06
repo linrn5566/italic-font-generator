@@ -21,6 +21,7 @@ import { CustomerService } from '@/components/customer-service';
 import { GoogleOneTap } from '@/components/google-one-tap';
 import { Toaster } from '@/components/ui/sonner';
 
+import '@fontsource-variable/outfit';
 import '@fontsource-variable/inter';
 import '@fontsource/libre-baskerville/400.css';
 import '@fontsource/libre-baskerville/700.css';
@@ -56,7 +57,7 @@ export const Route = createRootRoute({
   head: () => {
     // head() runs on the SSR server AND again on the client during hydration.
     // On the client, app_url falls back to the localhost dev default when
-    // VITE_APP_URL wasn't inlined into the client bundle at build — which would
+    // VITE_APP_URL was not inlined into the client bundle at build, which would
     // emit a second, localhost set of hreflang links. Prefer the live origin
     // on the client so it always matches; the server uses the configured URL.
     const appUrl =

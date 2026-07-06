@@ -25,7 +25,7 @@ import { Textarea } from '@/components/ui/textarea';
  * Floating support button (bottom-right) that opens a quick ticket form.
  * Drop into any page or layout: <SupportWidget />
  *
- * Requires login — unauthenticated users get a sign-in prompt instead.
+ * Requires login. Unauthenticated users get a sign-in prompt instead.
  */
 export function SupportWidget() {
   const { data: session, isPending } = useSession();

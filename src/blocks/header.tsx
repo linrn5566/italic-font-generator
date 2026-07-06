@@ -3,10 +3,10 @@ import { SiteHeader } from '@/components/site-header';
 
 export function Header() {
   const navLinks = [
-    { href: '/#features', label: m['landing.nav.features']() },
-    { href: '/pricing', label: m['landing.nav.pricing']() },
-    { href: '/blog', label: m['landing.nav.blog']() },
+    { href: '/#converter', label: m['landing.nav.converter']() },
+    { href: '/#styles', label: m['landing.nav.styles']() },
+    { href: '/#faq', label: m['landing.nav.faq']() },
   ];
 
-  return <SiteHeader navLinks={navLinks} />;
+  return <SiteHeader navLinks={navLinks} hideAuth />;
 }

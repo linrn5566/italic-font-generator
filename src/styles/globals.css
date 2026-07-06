@@ -3,11 +3,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Font families — loaded via @fontsource imports (Inter, Libre Baskerville)
+/* Font families loaded via @fontsource imports (Inter, Libre Baskerville)
    and a Google Fonts <link> (Noto Serif SC) in src/routes/__root.tsx.
    These variables were previously injected by next/font. */
 :root {
-  --font-sans: 'Inter Variable', 'Inter', sans-serif;
+  --font-sans:
+    'Outfit Variable', 'Outfit', 'Inter Variable', 'Inter', sans-serif;
   --font-serif-display: 'Libre Baskerville', serif;
 }
 
@@ -51,7 +52,7 @@
   --font-sans:
     var(--font-sans), -apple-system, 'system-ui', 'Segoe UI', Helvetica, Arial,
     sans-serif;
-  /* CJK serif glyphs use locally-installed fonts — a Chinese serif webfont
+  /* CJK serif glyphs use locally-installed fonts. A Chinese serif webfont
      ships 300+ @font-face subsets (~100KB render-blocking CSS on every page)
      and is not worth it for headings. */
   --font-serif:
@@ -67,7 +68,7 @@
     --card-foreground: oklch(0.275 0.007 60);
     --popover: oklch(0.988 0.003 75);
     --popover-foreground: oklch(0.275 0.007 60);
-    --primary: oklch(0.22 0.005 60);
+    --primary: oklch(0.488 0.243 264.376);
     --primary-foreground: oklch(0.985 0 0);
     --secondary: oklch(0.948 0.006 75);
     --secondary-foreground: oklch(0.275 0.007 60);
@@ -79,7 +80,7 @@
     --destructive-foreground: oklch(0.577 0.245 27.325);
     --border: oklch(0.908 0.005 75);
     --input: oklch(0.908 0.005 75);
-    --ring: oklch(0.708 0 0);
+    --ring: oklch(0.72 0.14 264);
     --chart-1: oklch(0.646 0.222 41.116);
     --chart-2: oklch(0.6 0.118 184.714);
     --chart-3: oklch(0.398 0.07 227.392);
@@ -103,8 +104,8 @@
     --card-foreground: oklch(0.985 0 0);
     --popover: oklch(0.145 0 0);
     --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.985 0 0);
-    --primary-foreground: oklch(0.205 0 0);
+    --primary: oklch(0.56 0.214 264.052);
+    --primary-foreground: oklch(0.985 0 0);
     --secondary: oklch(0.269 0 0);
     --secondary-foreground: oklch(0.985 0 0);
     --muted: oklch(0.269 0 0);
@@ -115,7 +116,7 @@
     --destructive-foreground: oklch(0.577 0.245 27.325);
     --border: oklch(0.269 0 0);
     --input: oklch(0.269 0 0);
-    --ring: oklch(0.439 0 0);
+    --ring: oklch(0.56 0.214 264.052 / 0.6);
     --chart-1: oklch(0.488 0.243 264.376);
     --chart-2: oklch(0.696 0.17 162.48);
     --chart-3: oklch(0.769 0.188 70.08);

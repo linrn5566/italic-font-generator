@@ -8,22 +8,24 @@ import {
 } from '@/components/ui/accordion';
 
 const FAQ_KEYS = [
-  'stack',
-  'payment',
-  'database',
-  'customize',
-  'license',
+  'what_is',
+  'multilang',
+  'reverse',
+  'platforms',
+  'free',
+  'privacy',
+  'squares',
 ] as const;
 
 export function FAQ() {
   return (
-    <section id="faq" className="px-4 py-24 sm:py-32">
+    <section id="faq" className="px-4 py-20 sm:py-28">
       <div className="mx-auto max-w-3xl">
         <div className="mb-16 text-center">
-          <h2 className="font-serif text-4xl font-medium tracking-tight sm:text-5xl">
+          <h2 className="font-serif text-3xl font-medium tracking-tight sm:text-4xl">
             {m['landing.faq.title']()}
           </h2>
-          <p className="text-muted-foreground mt-5">
+          <p className="text-muted-foreground mt-4">
             {m['landing.faq.description']()}
           </p>
         </div>

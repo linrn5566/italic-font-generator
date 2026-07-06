@@ -19,14 +19,11 @@ export function BuiltWithShipAny({ className }: { className?: string }) {
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        'inline-flex items-center gap-2 rounded-full border border-neutral-700 bg-neutral-900 px-3.5 py-1.5 text-sm font-medium text-neutral-100 transition-colors hover:border-neutral-500 hover:bg-neutral-800',
+        'border-border bg-secondary text-secondary-foreground hover:bg-secondary/80 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors',
         className
       )}
     >
       <span>Built with</span>
-      <span aria-hidden className="text-red-500">
-        ❤️
-      </span>
       <span>ShipAny</span>
     </a>
   );
